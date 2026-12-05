@@ -8,8 +8,7 @@
 <style>
   :root{
     --bg:#121212; --card:#1e1e1e; --text:#f8fafc; --muted:#9ca3af;
-    --primary:#eab308; /* زرد ساختمانی */
-    --hover:#ca8a04; --dark-btn:#374151;
+    --primary:#eab308; --hover:#ca8a04; --dark-btn:#374151;
   }
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn', sans-serif;}
   html{scroll-behavior:smooth}
@@ -72,10 +71,19 @@
     border:1px solid #333;transition:.3s;display:flex;flex-direction:column;
   }
   .product-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow: 0 10px 20px rgba(234,179,8,0.1);}
-  .product-img{height:200px;width:100%;object-fit:cover;border-bottom:2px solid #333;}
+  
+  /* آیکون بزرگ جایگزین عکس */
+  .product-icon {
+    font-size: 4rem; 
+    text-align: center; 
+    padding: 30px 0 10px; 
+    border-bottom: 2px solid #333;
+    background: rgba(234,179,8,0.05);
+  }
+  
   .product-info{padding:20px;display:flex;flex-direction:column;flex-grow:1;}
-  .product-info h3{font-size:1.2rem;margin-bottom:10px;color:#fff;}
-  .product-info p{color:var(--muted);font-size:.9rem;margin-bottom:20px;flex-grow:1;}
+  .product-info h3{font-size:1.2rem;margin-bottom:10px;color:#fff; text-align:center;}
+  .product-info p{color:var(--muted);font-size:.9rem;margin-bottom:20px;flex-grow:1; text-align:center;}
   
   .action-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .btn-buy{
@@ -116,6 +124,27 @@
   /* فوتر */
   footer{background:#000;padding:40px 20px;text-align:center;border-top:1px solid #333;}
   footer p{color:var(--muted);margin-bottom:10px;}
+
+  /* استایل پنجره بازشو (مودال) */
+  .modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; padding: 20px;
+  }
+  .modal-content {
+    background: var(--card); padding: 30px; border-radius: 12px; max-width: 400px;
+    width: 100%; text-align: center; border: 2px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(234,179,8,0.2);
+  }
+  .modal-content h3 { color: var(--primary); margin-bottom: 10px; }
+  .modal-content p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+  .modal-btn {
+    display: block; width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px;
+    font-weight: 700; font-size: 1rem; text-align: center; border: none; cursor: pointer;
+  }
+  .btn-tg { background: #0088cc; color: #fff; }
+  .btn-sms { background: #22c55e; color: #fff; }
+  .btn-call { background: var(--primary); color: #000; }
+  .btn-close { background: transparent; color: #fff; margin-top: 10px; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
 
   /* ریسپانسیو */
   @media(max-width:768px){
@@ -166,7 +195,7 @@
       
       <!-- ۱. بالابر -->
       <div class="product-card">
-        <img src="https://images.unsplash.com/photo-1504307651254-35680f356f12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="بالابر ساختمانی">
+        <div class="product-icon">🛗</div>
         <div class="product-info">
           <h3>بالابر ساختمانی</h3>
           <p>خرید و فروش با قیمت مناسب، اجاره، تعمیرات در محل و سیم‌پیچی الکتروموتور بالابر.</p>
@@ -179,7 +208,7 @@
 
       <!-- ۲. بتونیر -->
       <div class="product-card">
-        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="بتونیر">
+        <div class="product-icon">🚜</div>
         <div class="product-info">
           <h3>بتونیر (میکسر)</h3>
           <p>اجاره و فروش انواع بتونیر بنزینی و برقی در ظرفیت‌های مختلف با بهترین کیفیت.</p>
@@ -192,7 +221,7 @@
 
       <!-- ۳. موتور برق -->
       <div class="product-card">
-        <img src="https://images.unsplash.com/photo-1626779818865-404475e38134?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="موتور برق">
+        <div class="product-icon">⚡</div>
         <div class="product-info">
           <h3>اجاره موتور برق</h3>
           <p>تامین برق مورد نیاز پروژه‌های ساختمانی با موتور برق‌های قدرتمند و بی‌صدا.</p>
@@ -204,7 +233,7 @@
 
       <!-- ۴. کمپکتور -->
       <div class="product-card">
-        <img src="https://images.unsplash.com/photo-1626886441435-73a73f28c486?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="کمپکتور">
+        <div class="product-icon">🚧</div>
         <div class="product-info">
           <h3>کمپکتور</h3>
           <p>مناسب برای فشرده‌سازی خاک و آسفالت. قابل حمل و آسان برای استفاده در پروژه‌ها.</p>
@@ -216,7 +245,7 @@
 
       <!-- ۵. ویبره -->
       <div class="product-card">
-        <img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="ویبره بتن">
+        <div class="product-icon">〰️</div>
         <div class="product-info">
           <h3>ویبره بتن</h3>
           <p>ویبره‌های شیلنگی و بدنه برای هواگیری و یکدست شدن بتن. افزایش استحکام سازه.</p>
@@ -228,7 +257,7 @@
 
       <!-- ۶. بتن کن -->
       <div class="product-card">
-        <img src="https://images.unsplash.com/photo-1574360777721-9a2e0dfb4748?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="بتن کن">
+        <div class="product-icon">🔨</div>
         <div class="product-info">
           <h3>بتن کن</h3>
           <p>ابزار قدرتمند برای تخریب بتن و سطوح سخت. مناسب برای کارهای عمرانی و تخریب.</p>
@@ -291,7 +320,7 @@
             <option value="سایر موارد">سایر موارد</option>
           </select>
           <textarea rows="3" id="fDesc" placeholder="توضیحات تکمیلی (مدت زمان اجاره، ظرفیت و...)" required></textarea>
-          <button type="submit" class="btn-submit">ارسال درخواست به تلگرام</button>
+          <button type="submit" class="btn-submit">ثبت و ارسال درخواست</button>
         </div>
       </form>
     </div>
@@ -305,23 +334,36 @@
       📍 آدرس: نیشابور، بلوار طالقانی، کوچه رحمت شمالی، رو به رو بانک
     </p>
     <p style="margin-top:5px;font-size:0.95rem; color:#fff;">
-      📞 تماس و تلگرام: ۰۹۱۵۵۵۱۱۶۷۰
+      📞 تماس، پیامک و تلگرام: 
+      <a href="tel:+989155511670" style="color:var(--primary); font-weight:bold; text-decoration:underline;">۰۹۱۵۵۵۱۱۶۷۰</a>
     </p>
   </div>
 </footer>
+
+<!-- پنجره بازشو (مودال) برای انتخاب روش ارسال -->
+<div id="contactModal" class="modal-overlay">
+  <div class="modal-content">
+    <h3>درخواست شما آماده شد! ✅</h3>
+    <p>متن درخواست کپی شد. لطفاً یکی از راه‌های زیر را برای ارسال انتخاب کنید:</p>
+    
+    <a id="tgLink" href="#" target="_blank" class="modal-btn btn-tg">✈️ ارسال در تلگرام (پیست کنید)</a>
+    <a id="smsLink" href="#" class="modal-btn btn-sms">💬 ارسال از طریق پیامک</a>
+    <a href="tel:+989155511670" class="modal-btn btn-call">📞 تماس مستقیم با ما</a>
+    
+    <button onclick="document.getElementById('contactModal').style.display='none'" class="btn-close">بستن پنجره</button>
+  </div>
+</div>
 
 <script>
   function sendQuote(e){
     e.preventDefault();
     
-    // گرفتن اطلاعات
     var name = document.getElementById('fName').value;
     var phone = document.getElementById('fPhone').value;
     var reqType = document.getElementById('fReqType').value;
     var product = document.getElementById('fProduct').value;
     var desc = document.getElementById('fDesc').value;
     
-    // ساختن متن پیام
     var message = "🔔 درخواست جدید از سایت سوقندی:\n\n";
     message += "👤 نام: " + name + "\n";
     message += "📞 شماره تماس: " + phone + "\n";
@@ -329,7 +371,6 @@
     message += "📦 محصول: " + product + "\n";
     message += "💬 توضیحات: " + desc;
     
-    // کپی کردن متن توی حافظه گوشی
     var textArea = document.createElement("textarea");
     textArea.value = message;
     document.body.appendChild(textArea);
@@ -337,14 +378,11 @@
     document.execCommand("copy");
     document.body.removeChild(textArea);
     
-    // باز کردن تلگرام شما (شماره 09155511670)
-    var telegramUrl = "https://t.me/+989155511670";
+    document.getElementById('tgLink').href = "https://telegram.me/+989155511670";
+    document.getElementById('smsLink').href = "sms:+989155511670?body=" + encodeURIComponent(message);
     
-    alert("اطلاعات شما کپی شد! \n\nحالا در تلگرام باز شده، در کادر پیام (Paste) کنید و دکمه ارسال را بزنید.");
+    document.getElementById('contactModal').style.display = 'flex';
     
-    window.open(telegramUrl, '_blank');
-    
-    // پاک کردن فرم
     e.target.reset();
   }
 </script>
