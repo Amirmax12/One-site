@@ -140,7 +140,6 @@
     display: block; width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px;
     font-weight: 700; font-size: 1rem; text-align: center; border: none; cursor: pointer;
   }
-  .btn-tg { background: #0088cc; color: #fff; }
   .btn-sms { background: #22c55e; color: #fff; }
   .btn-call { background: var(--primary); color: #000; }
   .btn-close { background: transparent; color: #fff; margin-top: 10px; font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
@@ -333,7 +332,7 @@
       📍 آدرس: نیشابور، بلوار طالقانی، کوچه رحمت شمالی، رو به رو بانک
     </p>
     <p style="margin-top:5px;font-size:0.95rem; color:#fff;">
-      📞 تماس، پیامک و تلگرام: 
+      📞 تماس و پیامک: 
       <a href="tel:+989045371820" style="color:var(--primary); font-weight:bold; text-decoration:underline;">۰۹۰۴۵۳۷۱۸۲۰</a>
     </p>
   </div>
@@ -345,7 +344,6 @@
     <h3>درخواست شما آماده شد! ✅</h3>
     <p>متن درخواست کپی شد. لطفاً یکی از راه‌های زیر را برای ارسال انتخاب کنید:</p>
     
-    <a id="tgLink" href="#" target="_blank" class="modal-btn btn-tg">✈️ ارسال در تلگرام (پیست کنید)</a>
     <a id="smsLink" href="#" class="modal-btn btn-sms">💬 ارسال از طریق پیامک</a>
     <a href="tel:+989045371820" class="modal-btn btn-call">📞 تماس مستقیم با ما</a>
     
@@ -377,7 +375,6 @@
     document.execCommand("copy");
     document.body.removeChild(textArea);
     
-    document.getElementById('tgLink').href = "https://telegram.me/+989045371820";
     document.getElementById('smsLink').href = "sms:+989045371820?body=" + encodeURIComponent(message);
     
     document.getElementById('contactModal').style.display = 'flex';
@@ -386,4 +383,4 @@
   }
 </script>
 </body>
-</html>
+  </html>
