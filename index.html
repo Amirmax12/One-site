@@ -8,7 +8,7 @@
 <style>
   :root{
     --bg:#121212; --card:#1e1e1e; --text:#f8fafc; --muted:#9ca3af;
-    --primary:#eab308; --hover:#ca8a04; --dark-btn:#374151;
+    --primary:#eab308; --hover:#ca8a04; --dark-btn:#374151; --green:#22c55e;
   }
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn', sans-serif;}
   html{scroll-behavior:smooth}
@@ -64,6 +64,14 @@
     margin:10px auto 0;border-radius:2px;
   }
 
+  /* کادر اطلاعیه قیمت */
+  .notice-box {
+    max-width: 800px; margin: 0 auto 40px; background: var(--card);
+    padding: 25px; border-radius: 12px; border-right: 4px solid var(--primary);
+    text-align: right; line-height: 2.2; color: #d1d5db; font-size: 1rem;
+  }
+  .notice-box strong { color: var(--primary); }
+
   /* محصولات */
   .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
   .product-card{
@@ -73,16 +81,23 @@
   .product-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow: 0 10px 20px rgba(234,179,8,0.1);}
   
   .product-icon {
-    font-size: 4rem; 
-    text-align: center; 
-    padding: 30px 0 10px; 
-    border-bottom: 2px solid #333;
-    background: rgba(234,179,8,0.05);
+    font-size: 4rem; text-align: center; padding: 30px 0 10px; 
+    border-bottom: 2px solid #333; background: rgba(234,179,8,0.05);
   }
   
   .product-info{padding:20px;display:flex;flex-direction:column;flex-grow:1;}
-  .product-info h3{font-size:1.2rem;margin-bottom:10px;color:#fff; text-align:center;}
-  .product-info p{color:var(--muted);font-size:.9rem;margin-bottom:20px;flex-grow:1; text-align:center;}
+  .product-info h3{font-size:1.2rem;margin-bottom:15px;color:#fff; text-align:center;}
+  
+  /* استایل قیمت */
+  .price-box {
+    background: rgba(234,179,8,0.1); border: 1px dashed var(--primary);
+    border-radius: 8px; padding: 12px; margin-bottom: 20px; text-align: center;
+    flex-grow: 1; display: flex; flex-direction: column; justify-content: center;
+  }
+  .price-box span { display: block; font-size: 0.95rem; color: #fff; font-weight: 700; margin-bottom: 5px;}
+  .price-box span:last-child { margin-bottom: 0; }
+  .price-box .daily { color: var(--primary); font-size: 1.1rem;}
+  .price-box .monthly { font-size: 0.85rem; color: var(--muted); }
   
   .action-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .btn-buy{
@@ -167,7 +182,7 @@
       <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
       <div class="nav-links">
         <a href="#home">خانه</a>
-        <a href="#products">خدمات و محصولات</a>
+        <a href="#products">محصولات و قیمت‌ها</a>
         <a href="#features">مزایای ما</a>
         <a href="#contact" class="nav-btn">تماس با ما</a>
       </div>
@@ -180,7 +195,7 @@
     <h1>اجاره و فروش <span>لوازم ساختمانی</span></h1>
     <p>خرید و فروش بالابر با قیمت مناسب، تعمیرات در محل کار، سیم‌پیچی الکتروموتور بالابر، اجاره بتونیر (بنزینی و برقی)، ویبره، کمپکتور، بتن‌کن و موتور برق در نیشابور.</p>
     <div class="hero-btns">
-      <a href="#products" class="btn-main">مشاهده خدمات</a>
+      <a href="#products" class="btn-main">مشاهده محصولات و قیمت‌ها</a>
       <a href="#contact" class="btn-outline">درخواست اجاره / قیمت</a>
     </div>
   </div>
@@ -188,7 +203,15 @@
 
 <section id="products">
   <div class="container">
-    <h2 class="section-title">خدمات و محصولات ما</h2>
+    <h2 class="section-title">لیست محصولات و قیمت اجاره</h2>
+    
+    <!-- کادر اطلاعیه -->
+    <div class="notice-box">
+      <p>🔹 <strong>تخفیف ویژه اجاره‌های بلندمدت:</strong> به مدت بالا (بیشتر از ۱۰ روز) خواسته باشین، قیمت‌ها کاهش می‌یابد.</p>
+      <p>🔹 <strong>خرید و فروش:</strong> قیمت خرید و فروش تجهیزات و بالابر کاملاً توافقی می‌باشد.</p>
+      <p>🔹 <strong>هماهنگی:</strong> برای هماهنگی، پیام بدهید یا زنگ بزنید.</p>
+    </div>
+
     <div class="products">
       
       <!-- ۱. بالابر -->
@@ -196,45 +219,57 @@
         <div class="product-icon">🛗</div>
         <div class="product-info">
           <h3>بالابر ساختمانی</h3>
-          <p>خرید و فروش با قیمت مناسب، اجاره، تعمیرات در محل و سیم‌پیچی الکتروموتور بالابر.</p>
+          <div class="price-box">
+            <span class="daily">اجاره روزانه: ۱۵۰,۰۰۰ تومان</span>
+            <span class="monthly">اجاره ماهانه: از ۲,۰۰۰,۰۰۰ تومان به بالا</span>
+          </div>
           <div class="action-btns">
-            <a href="#contact" class="btn-buy">خرید / فروش</a>
-            <a href="#contact" class="btn-rent">اجاره / تعمیر</a>
+            <a href="#contact" class="btn-buy">خرید / فروش (توافقی)</a>
+            <a href="#contact" class="btn-rent">درخواست اجاره</a>
           </div>
         </div>
       </div>
 
-      <!-- ۲. بتونیر -->
+      <!-- ۲. بتونیر برقی -->
       <div class="product-card">
         <div class="product-icon">🚜</div>
         <div class="product-info">
-          <h3>بتونیر (میکسر)</h3>
-          <p>اجاره و فروش انواع بتونیر بنزینی و برقی در ظرفیت‌های مختلف با بهترین کیفیت.</p>
+          <h3>بتونیر برقی</h3>
+          <div class="price-box">
+            <span class="daily">اجاره روزانه: ۱۵۰,۰۰۰ تومان</span>
+            <span class="monthly">اجاره ماهانه: ۱,۵۰۰,۰۰۰ تومان</span>
+          </div>
           <div class="action-btns">
-            <a href="#contact" class="btn-buy">خرید</a>
-            <a href="#contact" class="btn-rent">اجاره</a>
+            <a href="#contact" class="btn-buy">خرید / فروش (توافقی)</a>
+            <a href="#contact" class="btn-rent">درخواست اجاره</a>
           </div>
         </div>
       </div>
 
-      <!-- ۳. موتور برق -->
+      <!-- ۳. بتونیر بنزینی -->
+      <div class="product-card">
+        <div class="product-icon">🚜</div>
+        <div class="product-info">
+          <h3>بتونیر بنزینی</h3>
+          <div class="price-box">
+            <span class="daily">اجاره روزانه: ۲۰۰,۰۰۰ تومان</span>
+            <span class="monthly">اجاره ماهانه: ۲,۰۰۰,۰۰۰ تومان</span>
+          </div>
+          <div class="action-btns">
+            <a href="#contact" class="btn-buy">خرید / فروش (توافقی)</a>
+            <a href="#contact" class="btn-rent">درخواست اجاره</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ۴. موتور برق -->
       <div class="product-card">
         <div class="product-icon">⚡</div>
         <div class="product-info">
-          <h3>اجاره موتور برق</h3>
-          <p>تامین برق مورد نیاز پروژه‌های ساختمانی با موتور برق‌های قدرتمند و بی‌صدا.</p>
-          <div class="action-btns">
-            <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
+          <h3>موتور برق</h3>
+          <div class="price-box">
+            <span class="daily">اجاره روزانه: ۱۵۰,۰۰۰ تومان</span>
           </div>
-        </div>
-      </div>
-
-      <!-- ۴. کمپکتور -->
-      <div class="product-card">
-        <div class="product-icon">🚧</div>
-        <div class="product-info">
-          <h3>کمپکتور</h3>
-          <p>مناسب برای فشرده‌سازی خاک و آسفالت. قابل حمل و آسان برای استفاده در پروژه‌ها.</p>
           <div class="action-btns">
             <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
           </div>
@@ -246,19 +281,39 @@
         <div class="product-icon">〰️</div>
         <div class="product-info">
           <h3>ویبره بتن</h3>
-          <p>ویبره‌های شیلنگی و بدنه برای هواگیری و یکدست شدن بتن. افزایش استحکام سازه.</p>
+          <div class="price-box">
+            <span class="daily">اجاره روزانه: ۵۰,۰۰۰ تومان</span>
+            <span class="monthly">اجاره ماهانه: ۵۰۰,۰۰۰ تومان</span>
+          </div>
           <div class="action-btns">
             <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
           </div>
         </div>
       </div>
 
-      <!-- ۶. بتن کن -->
+      <!-- ۶. کمپکتور -->
+      <div class="product-card">
+        <div class="product-icon">🚧</div>
+        <div class="product-info">
+          <h3>کمپکتور</h3>
+          <div class="price-box">
+            <span class="daily">اجاره روزانه: ۱۰۰,۰۰۰ تومان</span>
+            <span class="monthly">اجاره ماهانه: ۱,۰۰۰,۰۰۰ تومان</span>
+          </div>
+          <div class="action-btns">
+            <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ۷. بتن کن -->
       <div class="product-card">
         <div class="product-icon">🔨</div>
         <div class="product-info">
           <h3>بتن کن</h3>
-          <p>ابزار قدرتمند برای تخریب بتن و سطوح سخت. مناسب برای کارهای عمرانی و تخریب.</p>
+          <div class="price-box">
+            <span class="daily">اجاره روزانه: ۲۰۰,۰۰۰ تومان</span>
+          </div>
           <div class="action-btns">
             <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
           </div>
@@ -302,18 +357,19 @@
           <input type="tel" id="fPhone" placeholder="شماره تماس" required>
           <select id="fReqType" required>
             <option value="" disabled selected>نوع درخواست...</option>
-            <option value="قصد خرید دارم">قصد خرید دارم</option>
+            <option value="قصد خرید دارم">قصد خرید دارم (توافقی)</option>
             <option value="قصد اجاره دارم">قصد اجاره دارم</option>
             <option value="تعمیرات / سیم پیچی">تعمیرات / سیم پیچی</option>
             <option value="مشاوره">نیاز به مشاوره دارم</option>
           </select>
           <select id="fProduct" required>
             <option value="" disabled selected>محصول / خدمات مورد نظر...</option>
-            <option value="بالابر">بالابر</option>
-            <option value="بتونیر (بنزینی/برقی)">بتونیر (بنزینی/برقی)</option>
+            <option value="بالابر">بالابر ساختمانی</option>
+            <option value="بتونیر برقی">بتونیر برقی</option>
+            <option value="بتونیر بنزینی">بتونیر بنزینی</option>
             <option value="موتور برق">موتور برق</option>
+            <option value="ویبره">ویبره بتن</option>
             <option value="کمپکتور">کمپکتور</option>
-            <option value="ویبره">ویبره</option>
             <option value="بتن کن">بتن کن</option>
             <option value="سایر موارد">سایر موارد</option>
           </select>
@@ -332,7 +388,7 @@
       📍 آدرس: نیشابور، بلوار طالقانی، کوچه رحمت شمالی، رو به رو بانک
     </p>
     <p style="margin-top:5px;font-size:0.95rem; color:#fff;">
-      📞 تماس و پیامک: 
+      📞 تماس، پیامک و تلگرام: 
       <a href="tel:+989045371820" style="color:var(--primary); font-weight:bold; text-decoration:underline;">۰۹۰۴۵۳۷۱۸۲۰</a>
     </p>
   </div>
@@ -383,4 +439,4 @@
   }
 </script>
 </body>
-  </html>
+</html>
