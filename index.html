@@ -3,17 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سازه ماشین | فروش و اجاره تجهیزات ساختمانی</title>
+<title>اجاره لوازم ساختمانی سوقندی | نیشابور</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#121212;         /* پس‌زمینه تیره صنعتی */
-    --card:#1e1e1e;       /* کارت‌ها */
-    --text:#f8fafc;
-    --muted:#9ca3af;
-    --primary:#eab308;    /* زرد ساختمانی */
-    --hover:#ca8a04;
-    --dark-btn:#374151;
+    --bg:#121212; --card:#1e1e1e; --text:#f8fafc; --muted:#9ca3af;
+    --primary:#eab308; /* زرد ساختمانی */
+    --hover:#ca8a04; --dark-btn:#374151;
   }
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn', sans-serif;}
   html{scroll-behavior:smooth}
@@ -27,8 +23,8 @@
     backdrop-filter:blur(10px);border-bottom:2px solid var(--primary);
   }
   nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;}
-  .logo{font-size:1.5rem;font-weight:900;color:var(--primary);display:flex;align-items:center;gap:8px;}
-  .logo span{color:#fff;font-size:1.2rem;}
+  .logo{font-size:1.3rem;font-weight:900;color:var(--primary);display:flex;align-items:center;gap:8px;}
+  .logo span{color:#fff;font-size:1.1rem;}
   .nav-links{display:flex;gap:25px;font-weight:400;align-items: center;}
   .nav-links a:hover{color:var(--primary);transition:.3s;}
   .nav-btn{
@@ -38,15 +34,15 @@
   .nav-btn:hover{background:var(--hover);color:#fff;}
   .menu-btn{display:none;background:none;border:0;color:var(--primary);font-size:1.8rem;cursor:pointer;}
 
-  /* هیرو (بنر اصلی) */
+  /* هیرو */
   .hero{
-    position:relative;padding:120px 20px;text-align:center;
+    position:relative;padding:100px 20px;text-align:center;
     background:linear-gradient(rgba(18,18,18,0.85), rgba(18,18,18,0.95)), url('https://images.unsplash.com/photo-1541886018344-6151f93f5567?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
     border-bottom:1px solid #333;
   }
-  .hero h1{font-size:clamp(2rem, 5vw, 3.5rem);margin-bottom:20px;font-weight:900;line-height:1.4;}
+  .hero h1{font-size:clamp(1.8rem, 5vw, 3rem);margin-bottom:20px;font-weight:900;line-height:1.4;}
   .hero h1 span{color:var(--primary);}
-  .hero p{color:#d1d5db;font-size:1.2rem;max-width:700px;margin:0 auto 30px;}
+  .hero p{color:#d1d5db;font-size:1.1rem;max-width:800px;margin:0 auto 30px;}
   
   .hero-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
   .btn-main{
@@ -62,24 +58,24 @@
   .btn-outline:hover{border-color:var(--primary);color:var(--primary);}
 
   /* بخش‌ها */
-  section{padding:80px 0;}
-  .section-title{text-align:center;font-size:2rem;margin-bottom:40px;font-weight:900;}
+  section{padding:70px 0;}
+  .section-title{text-align:center;font-size:1.8rem;margin-bottom:40px;font-weight:900;}
   .section-title::after{
     content:"";display:block;width:60px;height:4px;background:var(--primary);
     margin:10px auto 0;border-radius:2px;
   }
 
   /* محصولات */
-  .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+  .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
   .product-card{
     background:var(--card);border-radius:12px;overflow:hidden;
     border:1px solid #333;transition:.3s;display:flex;flex-direction:column;
   }
   .product-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow: 0 10px 20px rgba(234,179,8,0.1);}
-  .product-img{height:220px;width:100%;object-fit:cover;border-bottom:2px solid #333;}
+  .product-img{height:200px;width:100%;object-fit:cover;border-bottom:2px solid #333;}
   .product-info{padding:20px;display:flex;flex-direction:column;flex-grow:1;}
-  .product-info h3{font-size:1.3rem;margin-bottom:10px;color:#fff;}
-  .product-info p{color:var(--muted);font-size:.95rem;margin-bottom:20px;flex-grow:1;}
+  .product-info h3{font-size:1.2rem;margin-bottom:10px;color:#fff;}
+  .product-info p{color:var(--muted);font-size:.9rem;margin-bottom:20px;flex-grow:1;}
   
   .action-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .btn-buy{
@@ -97,7 +93,7 @@
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center;}
   .feature-box{background:var(--card);padding:30px 20px;border-radius:12px;border:1px solid #333;}
   .feature-icon{font-size:2.5rem;margin-bottom:15px;}
-  .feature-box h4{margin-bottom:10px;color:var(--primary);font-size:1.2rem;}
+  .feature-box h4{margin-bottom:10px;color:var(--primary);font-size:1.1rem;}
   .feature-box p{color:var(--muted);font-size:0.9rem;}
 
   /* فرم تماس */
@@ -119,7 +115,7 @@
 
   /* فوتر */
   footer{background:#000;padding:40px 20px;text-align:center;border-top:1px solid #333;}
-  footer p{color:var(--muted);}
+  footer p{color:var(--muted);margin-bottom:10px;}
 
   /* ریسپانسیو */
   @media(max-width:768px){
@@ -130,7 +126,7 @@
     }
     .nav-links.open{display:flex;}
     .menu-btn{display:block;}
-    .hero{padding:80px 20px;}
+    .hero{padding:60px 20px;}
     .contact-form{padding:20px;}
   }
 </style>
@@ -140,11 +136,11 @@
 <header>
   <div class="container">
     <nav>
-      <div class="logo">🏗️ سازه ماشین <span>| تجهیزات ساختمانی</span></div>
+      <div class="logo">🏗️ سوقندی <span>| لوازم ساختمانی</span></div>
       <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
       <div class="nav-links">
         <a href="#home">خانه</a>
-        <a href="#products">محصولات</a>
+        <a href="#products">خدمات و محصولات</a>
         <a href="#features">مزایای ما</a>
         <a href="#contact" class="nav-btn">تماس با ما</a>
       </div>
@@ -154,39 +150,39 @@
 
 <section class="hero" id="home">
   <div class="container">
-    <h1>فروش و اجاره <span>تجهیزات ساختمانی</span></h1>
-    <p>بالابر، بتونیر، ویبره و کمپکتور با بهترین کیفیت و مناسب‌ترین قیمت. تحویل در محل پروژه، آماده همکاری با پیمانکاران و سازندگان.</p>
+    <h1>اجاره و فروش <span>لوازم ساختمانی</span></h1>
+    <p>خرید و فروش بالابر با قیمت مناسب، تعمیرات در محل کار، سیم‌پیچی الکتروموتور بالابر، اجاره بتونیر (بنزینی و برقی)، ویبره، کمپکتور، بتن‌کن و موتور برق در نیشابور.</p>
     <div class="hero-btns">
-      <a href="#products" class="btn-main">مشاهده محصولات</a>
-      <a href="#contact" class="btn-outline">استعلام قیمت</a>
+      <a href="#products" class="btn-main">مشاهده خدمات</a>
+      <a href="#contact" class="btn-outline">درخواست اجاره / قیمت</a>
     </div>
   </div>
 </section>
 
 <section id="products">
   <div class="container">
-    <h2 class="section-title">محصولات و خدمات ما</h2>
+    <h2 class="section-title">خدمات و محصولات ما</h2>
     <div class="products">
       
-      <!-- محصول ۱: بالابر -->
+      <!-- ۱. بالابر -->
       <div class="product-card">
         <img src="https://images.unsplash.com/photo-1504307651254-35680f356f12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="بالابر ساختمانی">
         <div class="product-info">
           <h3>بالابر ساختمانی</h3>
-          <p>مناسب برای حمل مصالح به طبقات بالا. مقاوم، ایمن و مناسب برای تمام پروژه‌های ساختمانی.</p>
+          <p>خرید و فروش با قیمت مناسب، اجاره، تعمیرات در محل و سیم‌پیچی الکتروموتور بالابر.</p>
           <div class="action-btns">
-            <a href="#contact" class="btn-buy">خرید</a>
-            <a href="#contact" class="btn-rent">اجاره</a>
+            <a href="#contact" class="btn-buy">خرید / فروش</a>
+            <a href="#contact" class="btn-rent">اجاره / تعمیر</a>
           </div>
         </div>
       </div>
 
-      <!-- محصول ۲: بتونیر -->
+      <!-- ۲. بتونیر -->
       <div class="product-card">
         <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="بتونیر">
         <div class="product-info">
           <h3>بتونیر (میکسر)</h3>
-          <p>در ظرفیت‌های مختلف برای میکس کردن بتن با کیفیت بالا. موتور پرقدرت و بدنه مقاوم.</p>
+          <p>اجاره و فروش انواع بتونیر بنزینی و برقی در ظرفیت‌های مختلف با بهترین کیفیت.</p>
           <div class="action-btns">
             <a href="#contact" class="btn-buy">خرید</a>
             <a href="#contact" class="btn-rent">اجاره</a>
@@ -194,28 +190,50 @@
         </div>
       </div>
 
-      <!-- محصول ۳: ویبره -->
+      <!-- ۳. موتور برق -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1626779818865-404475e38134?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="موتور برق">
+        <div class="product-info">
+          <h3>اجاره موتور برق</h3>
+          <p>تامین برق مورد نیاز پروژه‌های ساختمانی با موتور برق‌های قدرتمند و بی‌صدا.</p>
+          <div class="action-btns">
+            <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ۴. کمپکتور -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1626886441435-73a73f28c486?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="کمپکتور">
+        <div class="product-info">
+          <h3>کمپکتور</h3>
+          <p>مناسب برای فشرده‌سازی خاک و آسفالت. قابل حمل و آسان برای استفاده در پروژه‌ها.</p>
+          <div class="action-btns">
+            <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ۵. ویبره -->
       <div class="product-card">
         <img src="https://images.unsplash.com/photo-1590486803833-1c5dc8ddd4c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="ویبره بتن">
         <div class="product-info">
           <h3>ویبره بتن</h3>
           <p>ویبره‌های شیلنگی و بدنه برای هواگیری و یکدست شدن بتن. افزایش استحکام سازه.</p>
           <div class="action-btns">
-            <a href="#contact" class="btn-buy">خرید</a>
-            <a href="#contact" class="btn-rent">اجاره</a>
+            <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
           </div>
         </div>
       </div>
 
-      <!-- محصول ۴: کمپکتور -->
+      <!-- ۶. بتن کن -->
       <div class="product-card">
-        <img src="https://images.unsplash.com/photo-1626886441435-73a73f28c486?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="کمپکتور">
+        <img src="https://images.unsplash.com/photo-1574360777721-9a2e0dfb4748?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="product-img" alt="بتن کن">
         <div class="product-info">
-          <h3>کمپکتور</h3>
-          <p>مناسب برای فشرده‌سازی خاک، آسفالت و محوطه‌سازی. قابل حمل و آسان برای استفاده در پروژه‌ها.</p>
+          <h3>بتن کن</h3>
+          <p>ابزار قدرتمند برای تخریب بتن و سطوح سخت. مناسب برای کارهای عمرانی و تخریب.</p>
           <div class="action-btns">
-            <a href="#contact" class="btn-buy">خرید</a>
-            <a href="#contact" class="btn-rent">اجاره</a>
+            <a href="#contact" class="btn-rent" style="grid-column: span 2;">درخواست اجاره</a>
           </div>
         </div>
       </div>
@@ -226,22 +244,22 @@
 
 <section id="features">
   <div class="container">
-    <h2 class="section-title">چرا سازه ماشین؟</h2>
+    <h2 class="section-title">چرا سوقندی؟</h2>
     <div class="features">
       <div class="feature-box">
-        <div class="feature-icon">🚚</div>
-        <h4>تحویل سریع</h4>
-        <p>ارسال تجهیزات به سراسر تهران و حومه در کمترین زمان ممکن.</p>
+        <div class="feature-icon">🔧</div>
+        <h4>تعمیرات در محل</h4>
+        <p>خدمات تعمیر و نگهداری تجهیزات ساختمانی مستقیماً در محل کار شما.</p>
       </div>
       <div class="feature-box">
-        <div class="feature-icon">🔧</div>
-        <h4>سرویس و نگهداری</h4>
-        <p>دستگاه‌های اجاره‌ای همیشه سرویس‌شده و آماده به کار تحویل داده می‌شوند.</p>
+        <div class="feature-icon">⚙️</div>
+        <h4>سیم‌پیچی الکتروموتور</h4>
+        <p>تخصصی‌ترین خدمات سیم‌پیچی الکتروموتور بالابر با گارانتی.</p>
       </div>
       <div class="feature-box">
         <div class="feature-icon">💰</div>
         <h4>قیمت منصفانه</h4>
-        <p>نرخ‌های روز و منصفانه برای خرید و اجاره، با امکان مذاکره برای پروژه‌های بزرگ.</p>
+        <p>خرید و فروش بالابر با نازل‌ترین قیمت و شرایط عالی برای اجاره.</p>
       </div>
     </div>
   </div>
@@ -253,23 +271,27 @@
     <div class="contact-form">
       <form onsubmit="sendQuote(event)">
         <div class="form-group">
-          <input type="text" placeholder="نام و نام خانوادگی" required>
-          <input type="tel" placeholder="شماره تماس" required>
-          <select required>
+          <input type="text" id="fName" placeholder="نام و نام خانوادگی" required>
+          <input type="tel" id="fPhone" placeholder="شماره تماس" required>
+          <select id="fReqType" required>
             <option value="" disabled selected>نوع درخواست...</option>
-            <option value="buy">قصد خرید دارم</option>
-            <option value="rent">قصد اجاره دارم</option>
-            <option value="consult">نیاز به مشاوره دارم</option>
+            <option value="قصد خرید دارم">قصد خرید دارم</option>
+            <option value="قصد اجاره دارم">قصد اجاره دارم</option>
+            <option value="تعمیرات / سیم پیچی">تعمیرات / سیم پیچی</option>
+            <option value="مشاوره">نیاز به مشاوره دارم</option>
           </select>
-          <select required>
-            <option value="" disabled selected>محصول مورد نظر...</option>
-            <option value="balabar">بالابر ساختمانی</option>
-            <option value="betonir">بتونیر</option>
-            <option value="vibre">ویبره</option>
-            <option value="compactor">کمپکتور</option>
+          <select id="fProduct" required>
+            <option value="" disabled selected>محصول / خدمات مورد نظر...</option>
+            <option value="بالابر">بالابر</option>
+            <option value="بتونیر (بنزینی/برقی)">بتونیر (بنزینی/برقی)</option>
+            <option value="موتور برق">موتور برق</option>
+            <option value="کمپکتور">کمپکتور</option>
+            <option value="ویبره">ویبره</option>
+            <option value="بتن کن">بتن کن</option>
+            <option value="سایر موارد">سایر موارد</option>
           </select>
-          <textarea rows="3" placeholder="توضیحات تکمیلی (مدت زمان اجاره، ظرفیت و...)" required></textarea>
-          <button type="submit" class="btn-submit">ثبت درخواست</button>
+          <textarea rows="3" id="fDesc" placeholder="توضیحات تکمیلی (مدت زمان اجاره، ظرفیت و...)" required></textarea>
+          <button type="submit" class="btn-submit">ارسال درخواست به تلگرام</button>
         </div>
       </form>
     </div>
@@ -278,17 +300,53 @@
 
 <footer>
   <div class="container">
-    <p>© ۲۰۲۵ سازه ماشین - تمامی حقوق محفوظ است.</p>
-    <p style="margin-top:10px;font-size:0.9rem;">آدرس: تهران، جاده قدیم کرج، بازار آهن | تلفن: ۰۲۱-۵۵۵۱۲۳۴۵</p>
+    <p>© ۲۰۲۵ اجاره لوازم ساختمانی سوقندی - تمامی حقوق محفوظ است.</p>
+    <p style="margin-top:10px;font-size:0.95rem; color:#fff;">
+      📍 آدرس: نیشابور، بلوار طالقانی، کوچه رحمت شمالی، رو به رو بانک
+    </p>
+    <p style="margin-top:5px;font-size:0.95rem; color:#fff;">
+      📞 تماس و تلگرام: ۰۹۱۵۵۵۱۱۶۷۰
+    </p>
   </div>
 </footer>
 
 <script>
   function sendQuote(e){
     e.preventDefault();
-    alert('درخواست شما با موفقیت ثبت شد. کارشناسان ما به زودی با شما تماس می‌گیرند.');
+    
+    // گرفتن اطلاعات
+    var name = document.getElementById('fName').value;
+    var phone = document.getElementById('fPhone').value;
+    var reqType = document.getElementById('fReqType').value;
+    var product = document.getElementById('fProduct').value;
+    var desc = document.getElementById('fDesc').value;
+    
+    // ساختن متن پیام
+    var message = "🔔 درخواست جدید از سایت سوقندی:\n\n";
+    message += "👤 نام: " + name + "\n";
+    message += "📞 شماره تماس: " + phone + "\n";
+    message += "📝 نوع درخواست: " + reqType + "\n";
+    message += "📦 محصول: " + product + "\n";
+    message += "💬 توضیحات: " + desc;
+    
+    // کپی کردن متن توی حافظه گوشی
+    var textArea = document.createElement("textarea");
+    textArea.value = message;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textArea);
+    
+    // باز کردن تلگرام شما (شماره 09155511670)
+    var telegramUrl = "https://t.me/+989155511670";
+    
+    alert("اطلاعات شما کپی شد! \n\nحالا در تلگرام باز شده، در کادر پیام (Paste) کنید و دکمه ارسال را بزنید.");
+    
+    window.open(telegramUrl, '_blank');
+    
+    // پاک کردن فرم
     e.target.reset();
   }
 </script>
 </body>
-</html>
+  </html>
